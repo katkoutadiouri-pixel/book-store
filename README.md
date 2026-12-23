@@ -1,5 +1,4 @@
-﻿# book-store
- # Compte rendu – Atelier 3 : Consommation d’une API REST avec React
+# Compte rendu – Atelier 3 : Consommation d’une API REST avec React
 
 **Projet Book Store : Axios, `useEffect` et connexion avec le back-end Express / MongoDB**
 
@@ -87,9 +86,12 @@ J'ai testé les endpoints dans Postman avant de coder la partie Axios : récupé
 ```
 
 Le serveur renvoie le livre enregistré avec son identifiant unique `_id` généré par MongoDB. C'est cet `_id` que j'utilise ensuite dans React à la place des anciens identifiants numériques.
-<img width="1020" height="537" alt="image" src="https://github.com/user-attachments/assets/9b7a9211-a361-4481-ad32-b2ce90dd5ce2" />
 
-<img width="1020" height="536" alt="image" src="https://github.com/user-attachments/assets/a2b6644e-0873-4c7b-b78d-c3cfed65c7f1" />
+<img width="1020" height="537" alt="Test Postman POST" src="https://github.com/user-attachments/assets/9b7a9211-a361-4481-ad32-b2ce90dd5ce2" />
+
+<img width="1020" height="536" alt="Test Postman GET" src="https://github.com/user-attachments/assets/a2b6644e-0873-4c7b-b78d-c3cfed65c7f1" />
+
+---
 
 ## 4. Configuration de CORS
 
@@ -204,10 +206,8 @@ useEffect(() => {
 ```
 
 Dans `BooksPage.jsx`, si `loading` est vrai, un message « Chargement des livres... » s'affiche. Si le serveur est arrêté, `error` affiche un message d'alerte en rouge. Sinon, la liste des `BookCard` s'affiche avec `key={book._id}`.
-<img width="1020" height="504" alt="image" src="https://github.com/user-attachments/assets/41d997c2-f3c4-48b9-8c8f-2822e59111ec" />
 
-
-<img width="1020" height="536" alt="image" src="https://github.com/user-attachments/assets/648b983f-2f86-47bb-9af6-e208effc3aa3" />
+<img width="1020" height="504" alt="Page d'accueil Book Store" src="https://github.com/user-attachments/assets/41d997c2-f3c4-48b9-8c8f-2822e59111ec" />
 
 ### Réponses aux questions de compréhension (Tâche 10)
 
@@ -224,9 +224,7 @@ Dans `BooksPage.jsx`, si `loading` est vrai, un message « Chargement des livres
 ## 7. Implémentation des opérations CRUD
 
 ### 7.1 Ajout d'un livre (`POST`)
-Dans `BookForm.jsx`, j'ai retiré `crypto.randomUUID()` car MongoDB crée lui-même l'identifiant `_id`. Comme le back-end demande une catégorie existante, le formulaire charge les catégories au démarrage via `getCategories()` et propose une liste déroulante `<select>`. Lors de la validation, `addBook` appelle `createBook(newBook)` et ajoute le livre retourné au state React.
-
-<img width="1020" height="503" alt="image" src="https://github.com/user-attachments/assets/90839faf-823d-4b33-9f3c-2e2e4457ee4a" />
+Dans BookForm.jsx, j'ai retiré crypto.randomUUID() car MongoDB crée lui-même l'identifiant _id. Comme le back-end demande une catégorie existante, le formulaire charge les catégories au démarrage via getCategories() et propose une liste déroulante <select>. Lors de la validation, addBook appelle createBook(newBook) et ajoute le livre retourné au state React.
 
 7.2 Suppression d'un livre (DELETE)
 
@@ -236,20 +234,10 @@ Quand l'utilisateur clique sur « Supprimer » dans BookCard.jsx et confirme ave
 
 La page BookDetailsPage.jsx récupère l'identifiant dans l'URL grâce à useParams() et appelle directement getBookById(id) dans un useEffect dépendant de [id]. Ainsi, même si on actualise la page /books/:id directement dans le navigateur, les informations du livre s'affichent correctement.
 
-<img width="1020" height="499" alt="image" src="https://github.com/user-attachments/assets/758b1d60-c823-4ebf-8c2a-219753ee3283" />
-
-
 7.4 Modification d'un livre – Travail en autonomie (PUT)
+
 Pour la partie 12 en autonomie, j'ai ajouté la route /books/:id/edit dans App.jsx, un lien « Modifier » dans BookCard.jsx et créé la page EditBookPage.jsx. Au chargement, la page récupère les données actuelles du livre et la liste des catégories avec Promise.all pour pré-remplir le formulaire. À la soumission, updateBook envoie une requête PUT /books/:id, met à jour le livre concerné dans App.jsx avec map(), puis redirige vers /books avec useNavigate().
-async function editBook(id, updatedData) {
-  const savedBook = await updateBook(id, updatedData);
-  setBooks((previousBooks) =>
-    previousBooks.map((book) => (book._id === id ? savedBook : book))
-  );
-}
-
-<img width="1020" height="504" alt="image" src="https://github.com/user-attachments/assets/daab0bfe-039c-4261-a463-23a2e1a1b12a" />
-
+javascript async function editBook(id, updatedData) { const savedBook = await updateBook(id, updatedData); setBooks((previousBooks) => previousBooks.map((book) => (book._id === id ? savedBook : book)) ); } 
 
 8. Tests de validation
 
@@ -262,9 +250,7 @@ N°	Test effectué	Résultat observé
 5	Couper le serveur Express et recharger /books	Le message d'erreur s'affiche proprement.
 6	Tenter un ajout/suppression sans token JWT valide	Le back-end renvoie 401 et un message d'erreur apparaît.
 
-<img width="1020" height="535" alt="image" src="https://github.com/user-attachments/assets/99525294-1b62-44c8-9301-281982e70947" />
-
-
+8. Tests de validationExporter vers Sheets
 
 9. Difficultés rencontrées et solutions
 
